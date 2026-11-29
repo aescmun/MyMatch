@@ -6,13 +6,51 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mymatch.componentes.ConfirmarBorradoDialog
 import com.example.mymatch.componentes.PartidaDialog
 import com.example.mymatch.pantallas.PantallaDetalle
+import com.example.mymatch.pantallas.PantallaLogin
 import com.example.mymatch.pantallas.PantallaPrincipal
+import com.example.mymatch.pantallas.PantallaRecuperarClave
+import com.example.mymatch.pantallas.PantallaRegistro
+import com.example.mymatch.viewmodel.AuthViewModel
+import com.example.mymatch.viewmodel.PantallaAcceso
 import com.example.mymatch.viewmodel.PartidasViewModel
 
 @Composable
 fun AppPantallas(
+    authViewModel: AuthViewModel = viewModel(),
     viewModel: PartidasViewModel = viewModel()
 ) {
+    val authState = authViewModel.uiState
+
+    if (!authState.sesionIniciada) {
+        BackHandler(enabled = authState.pantalla != PantallaAcceso.LOGIN) {
+            authViewModel.onVolverALogin()
+        }
+
+        when (authState.pantalla) {
+            PantallaAcceso.LOGIN -> PantallaLogin(
+                cargando = authState.cargando,
+                error = authState.error,
+                onEntrar = { email, clave -> authViewModel.onEntrar(email, clave) },
+                onIrARegistro = { authViewModel.onIrARegistro() },
+                onIrARecuperar = { authViewModel.onIrARecuperar() }
+            )
+            PantallaAcceso.REGISTRO -> PantallaRegistro(
+                cargando = authState.cargando,
+                error = authState.error,
+                onRegistrar = { email, clave -> authViewModel.onRegistrar(email, clave) },
+                onVolver = { authViewModel.onVolverALogin() }
+            )
+            PantallaAcceso.RECUPERAR -> PantallaRecuperarClave(
+                cargando = authState.cargando,
+                error = authState.error,
+                mensaje = authState.mensaje,
+                onEnviar = { email -> authViewModel.onEnviarRecuperacion(email) },
+                onVolver = { authViewModel.onVolverALogin() }
+            )
+        }
+        return
+    }
+
     val uiState = viewModel.uiState
 
     val partidaSeleccionada = uiState.partidas.find { it.id == uiState.idSeleccionado }
@@ -25,7 +63,8 @@ fun AppPantallas(
         PantallaPrincipal(
             partidas = uiState.partidas,
             onPartidaClick = { partida -> viewModel.onPartidaClick(partida) },
-            onAnadirClick = { viewModel.onAnadirClick() }
+            onAnadirClick = { viewModel.onAnadirClick() },
+            onCerrarSesion = { authViewModel.onCerrarSesion() }
         )
     } else {
         PantallaDetalle(
@@ -48,15 +87,7 @@ fun AppPantallas(
         PartidaDialog(
             onCancelar = { viewModel.onCerrarDialogoAlta() },
             onGuardar = { juego, fecha, modo, resultado, marcador, duracion, comentario ->
-                viewModel.onGuardarNueva(
-                    juego,
-                    fecha,
-                    modo,
-                    resultado,
-                    marcador,
-                    duracion,
-                    comentario
-                )
+                viewModel.onGuardarNueva(juego, fecha, modo, resultado, marcador, duracion, comentario)
             }
         )
     }
@@ -66,16 +97,7 @@ fun AppPantallas(
             partidaAEditar = partida,
             onCancelar = { viewModel.onCerrarDialogoEdicion() },
             onGuardar = { juego, fecha, modo, resultado, marcador, duracion, comentario ->
-                viewModel.onGuardarEdicion(
-                    partida.id,
-                    juego,
-                    fecha,
-                    modo,
-                    resultado,
-                    marcador,
-                    duracion,
-                    comentario
-                )
+                viewModel.onGuardarEdicion(partida.id, juego, fecha, modo, resultado, marcador, duracion, comentario)
             }
         )
     }

@@ -37,16 +37,31 @@ import androidx.compose.ui.unit.dp
 import com.example.mymatch.componentes.EtiquetaResultado
 import com.example.mymatch.modelo.Partida
 import com.example.mymatch.modelo.portadaDe
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material3.IconButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaPrincipal(
     partidas: List<Partida>,
     onPartidaClick: (Partida) -> Unit,
-    onAnadirClick: () -> Unit
+    onAnadirClick: () -> Unit,
+    onCerrarSesion: () -> Unit
 ) {
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Mis partidas") }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("Mis partidas") },
+                actions = {
+                    IconButton(onClick = onCerrarSesion) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+                            contentDescription = "Cerrar sesión"
+                        )
+                    }
+                }
+            )
+        },
         floatingActionButton = {
             FloatingActionButton(onClick = onAnadirClick) {
                 Icon(Icons.Default.Add, contentDescription = "Añadir partida")
