@@ -1,4 +1,4 @@
-package com.example.mymatch
+package com.example.mymatch.datos
 
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuth

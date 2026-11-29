@@ -1,4 +1,6 @@
-package com.example.mymatch
+package com.example.mymatch.datos
+
+import com.example.mymatch.modelo.Partida
 
 object PartidaRepository {
     private val partidas = mutableListOf(

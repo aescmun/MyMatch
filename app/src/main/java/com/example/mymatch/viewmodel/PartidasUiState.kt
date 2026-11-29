@@ -1,4 +1,6 @@
-package com.example.mymatch
+package com.example.mymatch.viewmodel
+
+import com.example.mymatch.modelo.Partida
 
 data class PartidasUiState(
     val partidas: List<Partida> = emptyList(),

@@ -1,9 +1,11 @@
-package com.example.mymatch
+package com.example.mymatch.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import com.example.mymatch.datos.PartidaRepository
+import com.example.mymatch.modelo.Partida
 
 class PartidasViewModel : ViewModel() {
 

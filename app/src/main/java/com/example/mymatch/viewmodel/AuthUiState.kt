@@ -1,4 +1,4 @@
-package com.example.mymatch
+package com.example.mymatch.viewmodel
 
 enum class PantallaAcceso { LOGIN, REGISTRO, RECUPERAR }
 

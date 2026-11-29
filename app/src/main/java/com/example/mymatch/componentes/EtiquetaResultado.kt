@@ -1,4 +1,4 @@
-package com.example.mymatch
+package com.example.mymatch.componentes
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding

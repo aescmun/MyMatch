@@ -3,6 +3,11 @@ package com.example.mymatch
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mymatch.componentes.ConfirmarBorradoDialog
+import com.example.mymatch.componentes.PartidaDialog
+import com.example.mymatch.pantallas.PantallaDetalle
+import com.example.mymatch.pantallas.PantallaPrincipal
+import com.example.mymatch.viewmodel.PartidasViewModel
 
 @Composable
 fun AppPantallas(
@@ -43,7 +48,15 @@ fun AppPantallas(
         PartidaDialog(
             onCancelar = { viewModel.onCerrarDialogoAlta() },
             onGuardar = { juego, fecha, modo, resultado, marcador, duracion, comentario ->
-                viewModel.onGuardarNueva(juego, fecha, modo, resultado, marcador, duracion, comentario)
+                viewModel.onGuardarNueva(
+                    juego,
+                    fecha,
+                    modo,
+                    resultado,
+                    marcador,
+                    duracion,
+                    comentario
+                )
             }
         )
     }
@@ -53,7 +66,16 @@ fun AppPantallas(
             partidaAEditar = partida,
             onCancelar = { viewModel.onCerrarDialogoEdicion() },
             onGuardar = { juego, fecha, modo, resultado, marcador, duracion, comentario ->
-                viewModel.onGuardarEdicion(partida.id, juego, fecha, modo, resultado, marcador, duracion, comentario)
+                viewModel.onGuardarEdicion(
+                    partida.id,
+                    juego,
+                    fecha,
+                    modo,
+                    resultado,
+                    marcador,
+                    duracion,
+                    comentario
+                )
             }
         )
     }

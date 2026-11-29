@@ -1,9 +1,10 @@
-package com.example.mymatch
+package com.example.mymatch.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import com.example.mymatch.datos.AuthRepository
 
 class AuthViewModel : ViewModel() {
 

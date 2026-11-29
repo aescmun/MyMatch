@@ -1,7 +1,10 @@
-package com.example.mymatch
+package com.example.mymatch.modelo
+
+import com.example.mymatch.R
+import java.util.UUID
 
 data class Partida(
-    val id: String = java.util.UUID.randomUUID().toString(),
+    val id: String = UUID.randomUUID().toString(),
     val juego: String,
     val fecha: String,
     val modo: String,

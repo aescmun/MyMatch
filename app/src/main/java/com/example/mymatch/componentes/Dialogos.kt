@@ -1,4 +1,4 @@
-package com.example.mymatch
+package com.example.mymatch.componentes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.mymatch.modelo.Partida
 
 @Composable
 fun ConfirmarBorradoDialog(
