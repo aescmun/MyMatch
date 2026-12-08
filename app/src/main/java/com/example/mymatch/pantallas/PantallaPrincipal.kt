@@ -40,66 +40,38 @@ import com.example.mymatch.modelo.portadaDe
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material3.IconButton
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaPrincipal(
     partidas: List<Partida>,
-    onPartidaClick: (Partida) -> Unit,
-    onAnadirClick: () -> Unit,
-    onCerrarSesion: () -> Unit
+    onPartidaClick: (Partida) -> Unit
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Mis partidas") },
-                actions = {
-                    IconButton(onClick = onCerrarSesion) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
-                            contentDescription = "Cerrar sesión"
-                        )
-                    }
-                }
-            )
-        },
-        floatingActionButton = {
-            FloatingActionButton(onClick = onAnadirClick) {
-                Icon(Icons.Default.Add, contentDescription = "Añadir partida")
-            }
+    if (partidas.isEmpty()) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("Todavía no tienes partidas. Pulsa + para añadir una.")
         }
-    ) { paddingValues ->
-        if (partidas.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("Todavía no tienes partidas. Pulsa + para añadir una.")
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
-                contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 80.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                item {
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            text = "${partidas.size} partidas · ${partidas.count { it.resultado == "Victoria" }} victorias",
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.padding(16.dp)
-                        )
-                    }
-                }
-                items(partidas, key = { it.id }) { partida ->
-                    PartidaCard(
-                        partida = partida,
-                        onClick = { onPartidaClick(partida) }
+    } else {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 80.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            item {
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = "${partidas.size} partidas · ${partidas.count { it.resultado == "Victoria" }} victorias",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(16.dp)
                     )
                 }
+            }
+            items(partidas, key = { it.id }) { partida ->
+                PartidaCard(
+                    partida = partida,
+                    onClick = { onPartidaClick(partida) }
+                )
             }
         }
     }

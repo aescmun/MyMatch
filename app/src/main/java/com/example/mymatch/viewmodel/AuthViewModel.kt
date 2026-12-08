@@ -18,36 +18,30 @@ class AuthViewModel : ViewModel() {
         )
     }
 
-    fun onIrARegistro() {
-        uiState = uiState.copy(pantalla = PantallaAcceso.REGISTRO, error = null, mensaje = null)
+    fun onLimpiarMensajes() {
+        uiState = uiState.copy(error = null, mensaje = null)
     }
 
-    fun onIrARecuperar() {
-        uiState = uiState.copy(pantalla = PantallaAcceso.RECUPERAR, error = null, mensaje = null)
-    }
-
-    fun onVolverALogin() {
-        uiState = uiState.copy(pantalla = PantallaAcceso.LOGIN, error = null, mensaje = null)
-    }
-
-    fun onEntrar(email: String, clave: String) {
+    fun onEntrar(email: String, clave: String, alEntrar: () -> Unit) {
         uiState = uiState.copy(cargando = true, error = null)
         AuthRepository.iniciarSesion(email, clave) { error ->
-            uiState = if (error == null) {
-                uiState.copy(cargando = false, sesionIniciada = true, correo = AuthRepository.correoActual())
+            if (error == null) {
+                uiState = uiState.copy(cargando = false, sesionIniciada = true, correo = AuthRepository.correoActual())
+                alEntrar()
             } else {
-                uiState.copy(cargando = false, error = error)
+                uiState = uiState.copy(cargando = false, error = error)
             }
         }
     }
 
-    fun onRegistrar(email: String, clave: String) {
+    fun onRegistrar(email: String, clave: String, alEntrar: () -> Unit) {
         uiState = uiState.copy(cargando = true, error = null)
         AuthRepository.registrar(email, clave) { error ->
-            uiState = if (error == null) {
-                uiState.copy(cargando = false, sesionIniciada = true, correo = AuthRepository.correoActual())
+            if (error == null) {
+                uiState = uiState.copy(cargando = false, sesionIniciada = true, correo = AuthRepository.correoActual())
+                alEntrar()
             } else {
-                uiState.copy(cargando = false, error = error)
+                uiState = uiState.copy(cargando = false, error = error)
             }
         }
     }

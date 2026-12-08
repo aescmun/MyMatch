@@ -16,13 +16,6 @@ class PartidasViewModel : ViewModel() {
         uiState = uiState.copy(partidas = PartidaRepository.getPartidas())
     }
 
-    fun onPartidaClick(partida: Partida) {
-        uiState = uiState.copy(idSeleccionado = partida.id)
-    }
-
-    fun onVolver() {
-        uiState = uiState.copy(idSeleccionado = null)
-    }
 
     fun onBorrarClick(partida: Partida) {
         uiState = uiState.copy(partidaABorrar = partida)
@@ -37,8 +30,7 @@ class PartidasViewModel : ViewModel() {
         PartidaRepository.deletePartida(partida.id)
         uiState = uiState.copy(
             partidas = PartidaRepository.getPartidas(),
-            partidaABorrar = null,
-            idSeleccionado = null
+            partidaABorrar = null
         )
     }
 
