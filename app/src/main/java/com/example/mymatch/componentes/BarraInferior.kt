@@ -10,7 +10,7 @@ import com.example.mymatch.navegacion.Seccion
 import com.example.mymatch.navegacion.esSeccion
 import com.example.mymatch.navegacion.seccionesMenu
 
-val seccionesBarra = seccionesMenu.take(2)
+val seccionesBarra = seccionesMenu.take(3)
 
 @Composable
 fun BarraInferior(

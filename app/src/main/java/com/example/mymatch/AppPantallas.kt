@@ -42,6 +42,7 @@ import com.example.mymatch.pantallas.PantallaRegistro
 import com.example.mymatch.viewmodel.AuthViewModel
 import com.example.mymatch.viewmodel.PartidasViewModel
 import kotlinx.coroutines.launch
+import com.example.mymatch.pantallas.PantallaJuegos
 
 @Composable
 fun AppPantallas(
@@ -60,6 +61,7 @@ fun AppPantallas(
 
     val titulo = when (destino?.route) {
         Rutas.INICIO -> "Inicio"
+        Rutas.JUEGOS -> "Juegos"
         Rutas.MIS_PARTIDAS -> "Mis partidas"
         Rutas.ACERCA_DE -> "Acerca de"
         Rutas.DETALLE -> "Detalle de partida"
@@ -189,6 +191,9 @@ fun AppPantallas(
                             victorias = uiState.partidas.count { it.resultado == "Victoria" },
                             onVerPartidas = { navController.irASeccion(Rutas.MIS_PARTIDAS) }
                         )
+                    }
+                    composable(Rutas.JUEGOS) {
+                        PantallaJuegos(juegos = uiState.juegos)
                     }
                     composable(Rutas.MIS_PARTIDAS) {
                         PantallaPrincipal(

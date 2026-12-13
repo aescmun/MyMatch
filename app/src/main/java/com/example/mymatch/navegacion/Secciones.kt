@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
+import androidx.compose.material.icons.filled.Star
 
 data class Seccion(
     val ruta: String,
@@ -16,6 +17,7 @@ data class Seccion(
 
 val seccionesMenu = listOf(
     Seccion(Rutas.INICIO, "Inicio", Icons.Default.Home),
+    Seccion(Rutas.JUEGOS, "Juegos", Icons.Default.Star),
     Seccion(Rutas.MIS_PARTIDAS, "Mis partidas", Icons.AutoMirrored.Filled.List),
     Seccion(Rutas.ACERCA_DE, "Acerca de", Icons.Default.Info)
 )
