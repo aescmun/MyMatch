@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.example.mymatch.datos.PartidaRepository
 import com.example.mymatch.modelo.Partida
+import com.example.mymatch.datos.JuegoRepository
 
 class PartidasViewModel : ViewModel() {
 
@@ -13,7 +14,10 @@ class PartidasViewModel : ViewModel() {
         private set
 
     init {
-        uiState = uiState.copy(partidas = PartidaRepository.getPartidas())
+        uiState = uiState.copy(
+            partidas = PartidaRepository.getPartidas(),
+            juegos = JuegoRepository.getJuegos()
+        )
     }
 
 
